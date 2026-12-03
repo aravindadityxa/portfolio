@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Certificate modal functionality
+    // Certificate modal functionality for internships and certifications
     const modalOverlay = document.getElementById('certificate-modal');
     const modalClose = document.querySelector('.modal-close');
     const internshipCards = document.querySelectorAll('.internship-card, .certification-card');
@@ -60,7 +60,166 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Close modal when clicking close button
+    // Achievement Certificate Viewer - Automatic Image Detection
+    const achievementFolders = {
+        'tcs-codevita': './assets/images/certificates/achievements/tcs-codevita',
+        'uwa-hack-impact': './assets/images/certificates/achievements/uwa-hack-impact',
+        'hcl-guvi-star': './assets/images/certificates/achievements/hcl-guvi-star',
+        'hackerrank-code-autopsy': './assets/images/certificates/achievements/hackerrank-code-autopsy',
+        'ai-autonomous-hackathon': './assets/images/certificates/achievements/ai-autonomous-hackathon'
+    };
+    
+    const achievementModal = document.getElementById('achievement-modal');
+    const achievementModalClose = document.getElementById('achievement-modal-close');
+    const achievementImage = document.getElementById('achievement-image');
+    const achievementTitle = document.getElementById('achievement-title');
+    const achievementCounter = document.getElementById('achievement-counter');
+    const achievementPrevBtn = document.getElementById('achievement-prev');
+    const achievementNextBtn = document.getElementById('achievement-next');
+    
+    let currentAchievementId = null;
+    let currentImageIndex = 0;
+    let currentImages = [];
+    
+    // Function to detect available images using Image() object
+    function detectAchievementImages(achievementId, callback) {
+        const folderPath = achievementFolders[achievementId];
+        if (!folderPath) {
+            callback([]);
+            return;
+        }
+        
+        const images = [];
+        let imageNumber = 1;
+        let checksPending = 0;
+        let foundGap = false;
+        
+        function checkNextImage() {
+            if (foundGap) {
+                // All images checked, return the array
+                callback(images);
+                return;
+            }
+            
+            const imagePath = `${folderPath}/proof-${imageNumber}.jpg`;
+            const img = new Image();
+            checksPending++;
+            
+            img.onload = function() {
+                checksPending--;
+                images.push(imagePath);
+                imageNumber++;
+                
+                // Continue checking next image
+                if (checksPending === 0) {
+                    checkNextImage();
+                }
+            };
+            
+            img.onerror = function() {
+                checksPending--;
+                foundGap = true;
+                
+                if (checksPending === 0) {
+                    callback(images);
+                }
+            };
+            
+            // Start loading - this triggers onload or onerror
+            img.src = imagePath;
+        }
+        
+        checkNextImage();
+    }
+    
+    // Open achievement certificate viewer when clicking achievement card
+    document.querySelectorAll('.achievement-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const achievementId = this.dataset.gallery;
+            if (achievementFolders[achievementId]) {
+                currentAchievementId = achievementId;
+                
+                // Detect available images for this achievement
+                detectAchievementImages(achievementId, function(images) {
+                    if (images.length === 0) {
+                        console.warn(`No images found for achievement: ${achievementId}`);
+                        return;
+                    }
+                    
+                    currentImages = images;
+                    currentImageIndex = 0;
+                    
+                    const title = card.querySelector('.timeline-title').textContent;
+                    achievementTitle.textContent = `${title} - Certificate`;
+                    
+                    displayAchievementImage();
+                    achievementModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+    });
+    
+    function displayAchievementImage() {
+        if (currentImages.length === 0) return;
+        
+        achievementImage.src = currentImages[currentImageIndex];
+        achievementCounter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+        
+        // For single image: hide buttons completely
+        if (currentImages.length === 1) {
+            achievementPrevBtn.style.display = 'none';
+            achievementNextBtn.style.display = 'none';
+        } else {
+            // Show buttons for multiple images
+            achievementPrevBtn.style.display = 'flex';
+            achievementNextBtn.style.display = 'flex';
+            
+            // Disable prev on first image
+            achievementPrevBtn.style.opacity = currentImageIndex === 0 ? '0.4' : '1';
+            achievementPrevBtn.style.pointerEvents = currentImageIndex === 0 ? 'none' : 'auto';
+            
+            // Disable next on last image
+            achievementNextBtn.style.opacity = currentImageIndex === currentImages.length - 1 ? '0.4' : '1';
+            achievementNextBtn.style.pointerEvents = currentImageIndex === currentImages.length - 1 ? 'none' : 'auto';
+        }
+    }
+    
+    achievementPrevBtn.addEventListener('click', function() {
+        if (currentImageIndex > 0) {
+            currentImageIndex--;
+            displayAchievementImage();
+        }
+    });
+    
+    achievementNextBtn.addEventListener('click', function() {
+        if (currentImageIndex < currentImages.length - 1) {
+            currentImageIndex++;
+            displayAchievementImage();
+        }
+    });
+    
+    // Close achievement modal
+    achievementModalClose.addEventListener('click', function() {
+        achievementModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+    
+    achievementModal.addEventListener('click', function(e) {
+        if (e.target === achievementModal) {
+            achievementModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && achievementModal.classList.contains('active')) {
+            achievementModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Close certificate modal
     modalClose.addEventListener('click', function() {
         modalOverlay.classList.remove('active');
         document.body.style.overflow = 'auto';

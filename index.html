@@ -40,7 +40,7 @@
         <div class="hero-container">
             <div class="hero-content">
     <h1 class="hero-title">Aravind Adityaa M</h1>
-    <h2 class="hero-subtitle">Software Engineer | AI Developer</h2>
+    <h2 class="hero-subtitle">Software Engineer</h2>
     <p class="hero-tagline">Building intelligent solutions and impactful software</p>
     <p class="hero-description">AI-powered applications, scalable REST APIs, and intelligent systems. Experienced in Python, FastAPI, SQL, Generative AI, and backend development.</p>
     <div class="hero-buttons">
@@ -314,7 +314,7 @@
 
         <div class="achievements-timeline">
 
-            <div class="timeline-item">
+            <div class="timeline-item achievement-card" data-gallery="tcs-codevita">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <h3 class="timeline-title">TCS CodeVita Season 13 – Global Rank 106</h3>
@@ -324,7 +324,7 @@
                 </div>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item achievement-card" data-gallery="uwa-hack-impact">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <h3 class="timeline-title">UWA Hack for Impact 2026 – 2nd Runner-Up</h3>
@@ -334,7 +334,7 @@
                 </div>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item achievement-card" data-gallery="hcl-guvi-star">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <h3 class="timeline-title">HCL GUVI STaR Scholarship – 1st Rank</h3>
@@ -344,7 +344,7 @@
                 </div>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item achievement-card" data-gallery="hackerrank-code-autopsy">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <h3 class="timeline-title">HackerRank Code Autopsy – 1st Place</h3>
@@ -354,7 +354,7 @@
                 </div>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item achievement-card" data-gallery="ai-autonomous-hackathon">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <h3 class="timeline-title">AI Autonomous Hackathon 2025 – Consolation Prize</h3>
@@ -447,6 +447,30 @@
                         <i class="fas fa-certificate"></i>
                         <p>Certificate preview would appear here</p>
                         <p class="certificate-note">Click on any internship or certification card to view</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Certificate Modal -->
+    <div class="modal-overlay" id="achievement-modal">
+        <div class="modal-container">
+            <button id="achievement-modal-close" class="modal-close" aria-label="Close certificate modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content">
+                <h2 class="modal-title" id="achievement-title">Achievement Certificate</h2>
+                <div class="certificate-preview" id="achievement-preview">
+                    <img id="achievement-image" src="" alt="Achievement certificate" class="certificate-image">
+                    <div class="achievement-nav">
+                        <button id="achievement-prev" class="achievement-nav-btn" aria-label="Previous certificate">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="achievement-counter" class="achievement-counter">1 / 1</span>
+                        <button id="achievement-next" class="achievement-nav-btn" aria-label="Next certificate">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>
