@@ -546,6 +546,14 @@ body {
     font-size: 0.95rem;
 }
 
+.internship-department,
+.internship-location {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
 .internship-date {
     color: var(--text-tertiary);
     font-size: 0.85rem;
@@ -675,6 +683,13 @@ body {
 .project-link:hover {
     color: var(--accent-hover);
     gap: 1rem;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
 }
 
 /* Achievements Timeline */
